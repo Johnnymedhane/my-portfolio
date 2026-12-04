@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import styles from "./myStory.module.css";
 
 interface TimelineEntry {
@@ -139,13 +142,16 @@ export function Timeline() {
   return (
     <div className={styles.timelineContainer}>
       {entries.map((entry, index) => (
-        <div
+        <motion.div
           key={entry.title}
           className={`${styles.timelineEntry} ${
             index % 2 === 1 ? styles.timelineEntryReversed : ""
           }`}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         >
-
           <div className={styles.timelineText}>
             <h2 className={styles.h2Title}>{entry.title}</h2>
             {entry.paragraphs.map((paragraph, pIndex) => (
@@ -158,7 +164,7 @@ export function Timeline() {
                 src={entry.img}
                 alt={entry.title}
                 fill
-                
+                priority={true}
                 className={styles.timelineImg}
               />
             ) : (
@@ -167,7 +173,7 @@ export function Timeline() {
               </span>
             )}
           </div>
-        </div>
+        </motion.div>
       ))}
     </div>
   );
